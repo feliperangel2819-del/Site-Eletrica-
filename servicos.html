@@ -1,0 +1,206 @@
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0f2027;
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: black;
+  padding: 15px;
+  text-align: center;
+}
+
+/* TITULO */
+h1 {
+  margin: 20px 0;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: #1c2b36;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  max-width: 90%;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+/* BOTÃO */
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #00c6ff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00ffcc;
+}
+
+/* WHATS */
+.whats {
+  display: inline-block;
+  margin: 30px auto;
+  padding: 15px 30px;
+  background: #25D366;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+/* VOLTAR */
+.voltar {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  color: #00c6ff;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: #1c2b36;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 90%;
+}
+
+.fechar {
+  float: right;
+  cursor: pointer;
+  color: red;
+  font-weight: bold;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 26px;
+    text-align: center;
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Serviços Elétricos ⚡</h2>
+</header>
+
+<h1>O que oferecemos</h1>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Instalação Elétrica</h3>
+    <p>Projetos completos com segurança e qualidade.</p>
+    <button onclick="abrirPopup('instalacao')">Ver detalhes</button>
+  </div>
+
+  <div class="card">
+    <h3>Manutenção Preventiva</h3>
+    <p>Evite problemas com revisões técnicas.</p>
+    <button onclick="abrirPopup('manutencao')">Ver detalhes</button>
+  </div>
+
+  <div class="card">
+    <h3>Atendimento Emergencial</h3>
+    <p>Disponível 24h para urgências elétricas.</p>
+    <button onclick="abrirPopup('emergencia')">Ver detalhes</button>
+  </div>
+
+</div>
+
+<center>
+<a class="whats" href="https://wa.me/5599999999999" target="_blank">
+Falar no WhatsApp
+</a>
+</center>
+
+<a href="index.html" class="voltar">⬅️ Voltar para o início</a>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <span class="fechar" onclick="fecharPopup()">X</span>
+    <div id="conteudo"></div>
+  </div>
+</div>
+
+<script>
+function abrirPopup(tipo) {
+
+  let texto = "";
+
+  if (tipo === "instalacao") {
+    texto = `
+    <h2>Instalação Elétrica</h2>
+    <p><b>Problemas comuns:</b> fiação antiga, instalações inseguras, sobrecarga de energia.</p>
+    <p><b>Solução profissional:</b> realizamos instalações completas seguindo normas técnicas, garantindo segurança, eficiência e durabilidade para sua residência ou empresa.</p>
+    `;
+  }
+
+  if (tipo === "manutencao") {
+    texto = `
+    <h2>Manutenção Preventiva</h2>
+    <p><b>Problemas comuns:</b> quedas de energia, disjuntores desarmando, falhas em tomadas.</p>
+    <p><b>Solução profissional:</b> identificamos rapidamente a origem do problema e realizamos a correção com segurança, evitando riscos maiores.</p>
+    `;
+  }
+
+  if (tipo === "emergencia") {
+    texto = `
+    <h2>Atendimento Emergencial</h2>
+    <p><b>Situações críticas:</b> curto-circuito, falta de energia total, risco de incêndio.</p>
+    <p><b>Solução profissional:</b> atendimento rápido 24 horas para resolver emergências com segurança e eficiência.</p>
+    `;
+  }
+
+  document.getElementById("conteudo").innerHTML = texto;
+  document.getElementById("popup").style.display = "flex";
+}
+
+function fecharPopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

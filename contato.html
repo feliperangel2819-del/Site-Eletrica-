@@ -1,0 +1,125 @@
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #0f2027, #203a43);
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: black;
+  padding: 15px;
+  text-align: center;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #1c2b36;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* TITULO */
+h1 {
+  text-align: center;
+}
+
+/* INPUTS */
+input, textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+
+/* BOTÃO */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  background: #00c6ff;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #00ffcc;
+}
+
+/* WHATS */
+.whats {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  padding: 12px;
+  background: #25D366;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+/* VOLTAR */
+.voltar {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #00c6ff;
+  text-decoration: none;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Contato 📞</h2>
+</header>
+
+<div class="container">
+
+  <h1>Fale Conosco</h1>
+
+  <input type="text" placeholder="Seu nome">
+  <input type="tel" placeholder="Seu telefone">
+  <input type="email" placeholder="Seu email">
+  <textarea rows="5" placeholder="Descreva seu problema"></textarea>
+
+  <button onclick="enviar()">Enviar Mensagem</button>
+
+  <a class="whats" href="https://wa.me/5599999999999?text=Olá%20quero%20um%20orçamento" target="_blank">
+    Falar no WhatsApp
+  </a>
+
+  <a href="index.html" class="voltar">⬅️ Voltar para o início</a>
+
+</div>
+
+<script>
+function enviar() {
+  alert("Mensagem enviada com sucesso! Em breve entraremos em contato.");
+}
+</script>
+
+</body>
+</html>
